@@ -1,0 +1,252 @@
+<div class="diagnosis-container">
+  <div class="header-section">
+    <h1>
+      <mat-icon>wb_sunny</mat-icon>
+      Diagnóstico Solar Gratuito
+    </h1>
+    <p>Descubre el potencial solar de tu hogar o empresa y obtén una evaluación personalizada</p>
+  </div>
+
+  <div class="content-section">
+    <mat-stepper #stepper orientation="horizontal" linear>
+      <!-- Paso 1: Ubicación -->
+      <mat-step [stepControl]="locationForm">
+        <form [formGroup]="locationForm">
+          <ng-template matStepLabel>Ubicación</ng-template>
+          
+          <mat-card class="step-card">
+            <mat-card-header>
+              <mat-icon mat-card-avatar>place</mat-icon>
+              <mat-card-title>Ingresa tu ubicación</mat-card-title>
+              <mat-card-subtitle>Necesitamos conocer tu ubicación para calcular la radiación solar</mat-card-subtitle>
+            </mat-card-header>
+            
+            <mat-card-content>
+              <div class="form-grid">
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Dirección completa</mat-label>
+                  <input matInput formControlName="address" placeholder="Ej: Av. 10 de Agosto, Quito, Ecuador">
+                  <mat-icon matSuffix>location_on</mat-icon>
+                </mat-form-field>
+
+                <div class="location-grid">
+                  <mat-form-field appearance="outline">
+                    <mat-label>Ciudad</mat-label>
+                    <mat-select formControlName="city">
+                      <mat-option value="quito">Quito</mat-option>
+                      <mat-option value="guayaquil">Guayaquil</mat-option>
+                      <mat-option value="cuenca">Cuenca</mat-option>
+                      <mat-option value="ambato">Ambato</mat-option>
+                      <mat-option value="machala">Machala</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+
+                  <mat-form-field appearance="outline">
+                    <mat-label>Provincia</mat-label>
+                    <mat-select formControlName="province">
+                      <mat-option value="pichincha">Pichincha</mat-option>
+                      <mat-option value="guayas">Guayas</mat-option>
+                      <mat-option value="azuay">Azuay</mat-option>
+                      <mat-option value="tungurahua">Tungurahua</mat-option>
+                      <mat-option value="el-oro">El Oro</mat-option>
+                    </mat-select>
+                  </mat-form-field>
+                </div>
+
+                <div class="map-placeholder">
+                  <mat-icon>map</mat-icon>
+                  <p>Mapa interactivo (próximamente)</p>
+                </div>
+              </div>
+            </mat-card-content>
+            
+            <mat-card-actions>
+              <button mat-raised-button color="primary" matStepperNext>
+                Continuar
+                <mat-icon>arrow_forward</mat-icon>
+              </button>
+            </mat-card-actions>
+          </mat-card>
+        </form>
+      </mat-step>
+
+      <!-- Paso 2: Información de Consumo -->
+      <mat-step [stepControl]="consumptionForm">
+        <form [formGroup]="consumptionForm">
+          <ng-template matStepLabel>Consumo</ng-template>
+          
+          <mat-card class="step-card">
+            <mat-card-header>
+              <mat-icon mat-card-avatar>electrical_services</mat-icon>
+              <mat-card-title>Información de consumo eléctrico</mat-card-title>
+              <mat-card-subtitle>Ayúdanos a dimensionar el sistema ideal para ti</mat-card-subtitle>
+            </mat-card-header>
+            
+            <mat-card-content>
+              <div class="form-grid">
+                <mat-form-field appearance="outline">
+                  <mat-label>Consumo mensual promedio (kWh)</mat-label>
+                  <input matInput type="number" formControlName="monthlyConsumption" placeholder="300">
+                  <span matSuffix>kWh</span>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Valor promedio factura eléctrica</mat-label>
+                  <input matInput type="number" formControlName="monthlyBill" placeholder="45">
+                  <span matPrefix>$</span>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Tipo de propiedad</mat-label>
+                  <mat-select formControlName="propertyType">
+                    <mat-option value="house">Casa</mat-option>
+                    <mat-option value="apartment">Apartamento</mat-option>
+                    <mat-option value="business">Negocio</mat-option>
+                    <mat-option value="farm">Finca</mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Área disponible para paneles (m²)</mat-label>
+                  <input matInput type="number" formControlName="roofArea" placeholder="50">
+                  <span matSuffix>m²</span>
+                </mat-form-field>
+              </div>
+            </mat-card-content>
+            
+            <mat-card-actions>
+              <button mat-stroked-button matStepperPrevious>
+                <mat-icon>arrow_back</mat-icon>
+                Anterior
+              </button>
+              <button mat-raised-button color="primary" matStepperNext>
+                Continuar
+                <mat-icon>arrow_forward</mat-icon>
+              </button>
+            </mat-card-actions>
+          </mat-card>
+        </form>
+      </mat-step>
+
+      <!-- Paso 3: Resultados -->
+      <mat-step>
+        <ng-template matStepLabel>Resultados</ng-template>
+        
+        <mat-card class="step-card">
+          <mat-card-header>
+            <mat-icon mat-card-avatar color="primary">assessment</mat-icon>
+            <mat-card-title>Tu Diagnóstico Solar</mat-card-title>
+            <mat-card-subtitle>Análisis personalizado basado en tu ubicación y consumo</mat-card-subtitle>
+          </mat-card-header>
+          
+          <mat-card-content>
+            <div class="results-grid">
+              <mat-card class="result-card">
+                <mat-card-content>
+                  <div class="result-header">
+                    <mat-icon color="accent">wb_sunny</mat-icon>
+                    <h3>Radiación Solar</h3>
+                  </div>
+                  <div class="result-value">4.5 kWh/m²/día</div>
+                  <p class="result-description">Excelente potencial solar en tu ubicación</p>
+                </mat-card-content>
+              </mat-card>
+
+              <mat-card class="result-card">
+                <mat-card-content>
+                  <div class="result-header">
+                    <mat-icon color="primary">solar_power</mat-icon>
+                    <h3>Sistema Recomendado</h3>
+                  </div>
+                  <div class="result-value">5 kW</div>
+                  <p class="result-description">Capacidad ideal para tu consumo</p>
+                </mat-card-content>
+              </mat-card>
+
+              <mat-card class="result-card">
+                <mat-card-content>
+                  <div class="result-header">
+                    <mat-icon color="accent">savings</mat-icon>
+                    <h3>Ahorro Estimado</h3>
+                  </div>
+                  <div class="result-value">85%</div>
+                  <p class="result-description">Reducción en tu factura eléctrica</p>
+                </mat-card-content>
+              </mat-card>
+
+              <mat-card class="result-card">
+                <mat-card-content>
+                  <div class="result-header">
+                    <mat-icon color="primary">attach_money</mat-icon>
+                    <h3>Inversión Estimada</h3>
+                  </div>
+                  <div class="result-value">$8,500</div>
+                  <p class="result-description">Costo total del sistema</p>
+                </mat-card-content>
+              </mat-card>
+
+              <mat-card class="result-card">
+                <mat-card-content>
+                  <div class="result-header">
+                    <mat-icon color="accent">schedule</mat-icon>
+                    <h3>Tiempo de Retorno</h3>
+                  </div>
+                  <div class="result-value">5.2 años</div>
+                  <p class="result-description">Recuperación de la inversión</p>
+                </mat-card-content>
+              </mat-card>
+
+              <mat-card class="result-card">
+                <mat-card-content>
+                  <div class="result-header">
+                    <mat-icon color="accent">eco</mat-icon>
+                    <h3>CO₂ Evitado</h3>
+                  </div>
+                  <div class="result-value">2.5 ton/año</div>
+                  <p class="result-description">Contribución ambiental</p>
+                </mat-card-content>
+              </mat-card>
+            </div>
+
+            <div class="recommendation-section">
+              <h4>Recomendaciones</h4>
+              <ul class="recommendations-list">
+                <li>
+                  <mat-icon>check_circle</mat-icon>
+                  Tu ubicación tiene excelente radiación solar
+                </li>
+                <li>
+                  <mat-icon>check_circle</mat-icon>
+                  El área disponible es suficiente para el sistema recomendado
+                </li>
+                <li>
+                  <mat-icon>check_circle</mat-icon>
+                  La inversión se recupera en menos de 6 años
+                </li>
+                <li>
+                  <mat-icon>info</mat-icon>
+                  Considera opciones de financiamiento para facilitar la inversión
+                </li>
+              </ul>
+            </div>
+          </mat-card-content>
+          
+          <mat-card-actions>
+            <button mat-stroked-button matStepperPrevious>
+              <mat-icon>arrow_back</mat-icon>
+              Anterior
+            </button>
+            <button mat-raised-button color="primary" routerLink="/simulador">
+              <mat-icon>calculate</mat-icon>
+              Ver Simulación Detallada
+            </button>
+            <button mat-raised-button color="accent" routerLink="/solicitud-credito">
+              <mat-icon>request_quote</mat-icon>
+              Solicitar Financiación
+            </button>
+          </mat-card-actions>
+        </mat-card>
+      </mat-step>
+    </mat-stepper>
+  </div>
+</div>

@@ -1,0 +1,40 @@
+/* You can add global styles to this file, and also import other style files */
+
+:root {
+  --primary-color: #4285F4;
+  --primary-light: #6FA7FF;
+  --primary-dark: #1565C0;
+  --secondary-color: #1976D2;
+  --accent-color: #E3F2FD;
+  --background-color: #FAFAFA;
+  --surface-color: #FFFFFF;
+  --text-primary: #212121;
+  --text-secondary: #424242;
+  --text-muted: #757575;
+  --border-color: #E0E0E0;
+  --border-light: #F5F5F5;
+  --success-color: #4CAF50;
+  --warning-color: #FF9800;
+  --error-color: #F44336;
+}
+
+html, body { 
+  height: 100%; 
+}
+
+body { 
+  margin: 0; 
+  font-family: 'Roboto', "Helvetica Neue", sans-serif;
+  background-color: var(--background-color);
+  color: var(--text-primary);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}

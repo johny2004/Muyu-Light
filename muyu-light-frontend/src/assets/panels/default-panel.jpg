@@ -1,0 +1,92 @@
+<!-- SVG Placeholder for Solar Panel -->
+<svg xmlns="http://www.w3.org/2000/svg" width="300" height="200" viewBox="0 0 300 200">
+  <!-- Panel Background -->
+  <rect width="300" height="200" fill="#1a1a2e" stroke="#4CAF50" stroke-width="2"/>
+  
+  <!-- Solar Cells Grid -->
+  <g stroke="#4CAF50" stroke-width="1" fill="none">
+    <!-- Vertical lines -->
+    <line x1="50" y1="20" x2="50" y2="180"/>
+    <line x1="100" y1="20" x2="100" y2="180"/>
+    <line x1="150" y1="20" x2="150" y2="180"/>
+    <line x1="200" y1="20" x2="200" y2="180"/>
+    <line x1="250" y1="20" x2="250" y2="180"/>
+    
+    <!-- Horizontal lines -->
+    <line x1="20" y1="50" x2="280" y2="50"/>
+    <line x1="20" y1="80" x2="280" y2="80"/>
+    <line x1="20" y1="110" x2="280" y2="110"/>
+    <line x1="20" y1="140" x2="280" y2="140"/>
+  </g>
+  
+  <!-- Solar cells -->
+  <g fill="#2c3e50" stroke="#4CAF50" stroke-width="0.5">
+    <rect x="22" y="22" width="26" height="26" rx="2"/>
+    <rect x="52" y="22" width="26" height="26" rx="2"/>
+    <rect x="82" y="22" width="26" height="26" rx="2"/>
+    <rect x="112" y="22" width="26" height="26" rx="2"/>
+    <rect x="142" y="22" width="26" height="26" rx="2"/>
+    <rect x="172" y="22" width="26" height="26" rx="2"/>
+    <rect x="202" y="22" width="26" height="26" rx="2"/>
+    <rect x="232" y="22" width="26" height="26" rx="2"/>
+    <rect x="252" y="22" width="26" height="26" rx="2"/>
+    
+    <rect x="22" y="52" width="26" height="26" rx="2"/>
+    <rect x="52" y="52" width="26" height="26" rx="2"/>
+    <rect x="82" y="52" width="26" height="26" rx="2"/>
+    <rect x="112" y="52" width="26" height="26" rx="2"/>
+    <rect x="142" y="52" width="26" height="26" rx="2"/>
+    <rect x="172" y="52" width="26" height="26" rx="2"/>
+    <rect x="202" y="52" width="26" height="26" rx="2"/>
+    <rect x="232" y="52" width="26" height="26" rx="2"/>
+    <rect x="252" y="52" width="26" height="26" rx="2"/>
+    
+    <rect x="22" y="82" width="26" height="26" rx="2"/>
+    <rect x="52" y="82" width="26" height="26" rx="2"/>
+    <rect x="82" y="82" width="26" height="26" rx="2"/>
+    <rect x="112" y="82" width="26" height="26" rx="2"/>
+    <rect x="142" y="82" width="26" height="26" rx="2"/>
+    <rect x="172" y="82" width="26" height="26" rx="2"/>
+    <rect x="202" y="82" width="26" height="26" rx="2"/>
+    <rect x="232" y="82" width="26" height="26" rx="2"/>
+    <rect x="252" y="82" width="26" height="26" rx="2"/>
+    
+    <rect x="22" y="112" width="26" height="26" rx="2"/>
+    <rect x="52" y="112" width="26" height="26" rx="2"/>
+    <rect x="82" y="112" width="26" height="26" rx="2"/>
+    <rect x="112" y="112" width="26" height="26" rx="2"/>
+    <rect x="142" y="112" width="26" height="26" rx="2"/>
+    <rect x="172" y="112" width="26" height="26" rx="2"/>
+    <rect x="202" y="112" width="26" height="26" rx="2"/>
+    <rect x="232" y="112" width="26" height="26" rx="2"/>
+    <rect x="252" y="112" width="26" height="26" rx="2"/>
+    
+    <rect x="22" y="142" width="26" height="26" rx="2"/>
+    <rect x="52" y="142" width="26" height="26" rx="2"/>
+    <rect x="82" y="142" width="26" height="26" rx="2"/>
+    <rect x="112" y="142" width="26" height="26" rx="2"/>
+    <rect x="142" y="142" width="26" height="26" rx="2"/>
+    <rect x="172" y="142" width="26" height="26" rx="2"/>
+    <rect x="202" y="142" width="26" height="26" rx="2"/>
+    <rect x="232" y="142" width="26" height="26" rx="2"/>
+    <rect x="252" y="142" width="26" height="26" rx="2"/>
+  </g>
+  
+  <!-- Sun icon in corner -->
+  <g transform="translate(260, 160)" fill="#FFD700">
+    <circle cx="10" cy="10" r="8" fill="#FFD700"/>
+    <g stroke="#FFD700" stroke-width="2">
+      <line x1="10" y1="0" x2="10" y2="4"/>
+      <line x1="10" y1="16" x2="10" y2="20"/>
+      <line x1="0" y1="10" x2="4" y2="10"/>
+      <line x1="16" y1="10" x2="20" y2="10"/>
+      <line x1="3" y1="3" x2="6" y2="6"/>
+      <line x1="14" y1="14" x2="17" y2="17"/>
+      <line x1="17" y1="3" x2="14" y2="6"/>
+      <line x1="6" y1="14" x2="3" y2="17"/>
+    </g>
+  </g>
+  
+  <!-- Brand label -->
+  <text x="150" y="190" text-anchor="middle" fill="#4CAF50" font-family="Arial, sans-serif" font-size="12" font-weight="bold">SOLAR PANEL</text>
+</svg>

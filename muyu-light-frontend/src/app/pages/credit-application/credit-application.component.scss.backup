@@ -1,0 +1,406 @@
+.credit-application-container {
+  max-width: 1400px;
+  margin: 0 auto;
+  padding: 2rem;
+  min-height: 100vh;
+  background: linear-gradient(135deg, var(--accent-color) 0%, #ffffff 100%);
+
+  .application-header {
+    text-align: center;
+    margin-bottom: 3rem;
+    background: white;
+    padding: 3rem;
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+
+    h1 {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      color: var(--primary-color);
+      font-size: 2.5rem;
+      margin-bottom: 1rem;
+      font-weight: 600;
+
+      mat-icon {
+        font-size: 3rem;
+        height: 3rem;
+        width: 3rem;
+        color: var(--secondary-color);
+      }
+    }
+
+    p {
+      font-size: 1.2rem;
+      color: #666;
+      margin: 0;
+    }
+  }
+
+  .financing-options-section {
+    margin-bottom: 3rem;
+
+    h2 {
+      text-align: center;
+      color: var(--primary-color);
+      font-size: 2rem;
+      margin-bottom: 2rem;
+      font-weight: 600;
+    }
+
+    .financing-options {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(400px, 1fr));
+      gap: 2rem;
+
+      .financing-card {
+        transition: all 0.3s ease;
+        border-radius: 16px;
+        cursor: pointer;
+        border: 3px solid transparent;
+
+        &:hover {
+          transform: translateY(-4px);
+          box-shadow: 0 12px 30px rgba(0, 0, 0, 0.15);
+        }
+
+        &.selected {
+          border-color: var(--primary-color);
+          background: linear-gradient(135deg, var(--accent-color), #ffffff);
+        }
+
+        mat-card-header {
+          mat-card-title {
+            color: var(--primary-color);
+            font-weight: 600;
+          }
+        }
+
+        .financing-details {
+          margin-bottom: 1rem;
+
+          .detail-row {
+            display: flex;
+            justify-content: space-between;
+            margin-bottom: 0.75rem;
+            padding: 0.5rem 0;
+
+            .label {
+              color: #666;
+              font-weight: 500;
+            }
+
+            .value {
+              color: var(--primary-color);
+              font-weight: 600;
+
+              &.highlight {
+                color: var(--secondary-color);
+                font-size: 1.1rem;
+                font-weight: 700;
+              }
+            }
+          }
+        }
+
+        .requirements {
+          margin-top: 1rem;
+
+          h4 {
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            font-size: 0.95rem;
+            font-weight: 600;
+          }
+
+          ul {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+
+            li {
+              display: flex;
+              align-items: center;
+              gap: 0.5rem;
+              margin-bottom: 0.5rem;
+              font-size: 0.9rem;
+              color: #666;
+
+              mat-icon {
+                color: var(--secondary-color);
+                font-size: 1rem;
+                height: 1rem;
+                width: 1rem;
+              }
+            }
+          }
+        }
+
+        mat-card-actions {
+          .select-financing-btn {
+            width: 100%;
+            padding: 0.75rem;
+            font-weight: 500;
+
+            &[color="primary"] {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+          }
+        }
+      }
+    }
+  }
+}
+
+.application-form {
+  .form-card {
+    border-radius: 16px;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+
+    mat-card-header {
+      mat-card-title {
+        color: var(--primary-color);
+        font-weight: 600;
+      }
+
+      mat-card-subtitle {
+        color: #666;
+      }
+    }
+
+    .step-form {
+      padding: 1rem 0;
+
+      .form-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 1.5rem;
+        margin-bottom: 2rem;
+
+        .full-width {
+          grid-column: 1 / -1;
+        }
+      }
+
+      .step-actions {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 1rem;
+        margin-top: 2rem;
+        padding-top: 1rem;
+        border-top: 1px solid #e0e0e0;
+
+        button {
+          padding: 0.75rem 2rem;
+          font-weight: 500;
+
+          &[color="primary"] {
+            background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+            color: white;
+          }
+        }
+
+        .submit-button {
+          font-size: 1.1rem;
+          padding: 1rem 3rem;
+        }
+      }
+
+      .financing-summary {
+        background: linear-gradient(135deg, var(--accent-color), #f8f9fa);
+        padding: 2rem;
+        border-radius: 12px;
+        margin-bottom: 2rem;
+
+        h3 {
+          color: var(--primary-color);
+          margin-bottom: 1.5rem;
+          font-weight: 600;
+        }
+
+        .summary-grid {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+          gap: 1rem;
+
+          .summary-item {
+            display: flex;
+            justify-content: space-between;
+            padding: 0.75rem;
+            background: white;
+            border-radius: 8px;
+
+            &.highlight {
+              background: linear-gradient(45deg, var(--primary-color), var(--secondary-color));
+              color: white;
+
+              .label, .value {
+                color: white;
+                font-weight: 600;
+              }
+            }
+
+            .label {
+              color: #666;
+              font-weight: 500;
+            }
+
+            .value {
+              color: var(--primary-color);
+              font-weight: 600;
+            }
+          }
+        }
+      }
+
+      .documents-section {
+        margin-bottom: 2rem;
+
+        h3 {
+          color: var(--primary-color);
+          margin-bottom: 1rem;
+          font-weight: 600;
+        }
+
+        p {
+          color: #666;
+          margin-bottom: 1rem;
+        }
+
+        .documents-list {
+          list-style: none;
+          padding: 0;
+
+          li {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            margin-bottom: 0.75rem;
+            padding: 0.75rem;
+            background: var(--accent-color);
+            border-radius: 8px;
+            color: var(--primary-color);
+
+            mat-icon {
+              color: var(--secondary-color);
+            }
+          }
+        }
+      }
+
+      .terms-section {
+        margin-top: 2rem;
+
+        h3 {
+          color: var(--primary-color);
+          margin-bottom: 1rem;
+          font-weight: 600;
+        }
+
+        .checkbox-field {
+          display: block;
+          margin-bottom: 1rem;
+          color: var(--primary-color);
+
+          a {
+            color: var(--secondary-color);
+            text-decoration: none;
+
+            &:hover {
+              text-decoration: underline;
+            }
+          }
+        }
+      }
+    }
+  }
+}
+
+// Stepper personalizado
+::ng-deep .mat-stepper-horizontal {
+  .mat-step-header {
+    .mat-step-icon {
+      background-color: var(--primary-color);
+    }
+
+    .mat-step-icon-selected {
+      background-color: var(--secondary-color);
+    }
+
+    .mat-step-label {
+      color: var(--primary-color);
+      font-weight: 500;
+    }
+
+    .mat-step-label-selected {
+      color: var(--secondary-color);
+      font-weight: 600;
+    }
+  }
+}
+
+// Responsive design
+@media (max-width: 1200px) {
+  .credit-application-container {
+    .financing-options-section .financing-options {
+      grid-template-columns: 1fr;
+    }
+  }
+}
+
+@media (max-width: 768px) {
+  .credit-application-container {
+    padding: 1rem;
+
+    .application-header {
+      padding: 2rem 1rem;
+
+      h1 {
+        font-size: 2rem;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+    }
+
+    .application-form .form-card .step-form {
+      .form-grid {
+        grid-template-columns: 1fr;
+        gap: 1rem;
+      }
+
+      .step-actions {
+        flex-direction: column;
+        align-items: stretch;
+
+        button {
+          width: 100%;
+        }
+      }
+
+      .financing-summary .summary-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+  }
+}
+
+@media (max-width: 480px) {
+  .credit-application-container {
+    padding: 0.5rem;
+
+    .application-header h1 {
+      font-size: 1.8rem;
+    }
+
+    .financing-options-section .financing-options .financing-card {
+      mat-card-actions {
+        .select-financing-btn {
+          font-size: 0.9rem;
+          padding: 0.5rem;
+        }
+      }
+    }
+  }
+}

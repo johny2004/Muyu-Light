@@ -1,0 +1,215 @@
+<div class="panel-detail-container" *ngIf="panel">
+  <!-- Header con navegación -->
+  <div class="detail-header">
+    <button mat-icon-button (click)="goBack()" class="back-button">
+      <mat-icon>arrow_back</mat-icon>
+    </button>
+    <div class="header-content">
+      <h1>{{panel.brand}} {{panel.model}}</h1>
+      <p>{{panel.description}}</p>
+    </div>
+  </div>
+
+  <!-- Contenido principal -->
+  <div class="detail-content">
+    <!-- Imagen y especificaciones principales -->
+    <div class="main-section">
+      <div class="panel-image-section">
+        <div class="panel-image-container">
+          <img [src]="panel.image" [alt]="panel.model">
+          <div class="panel-type-badge" [ngClass]="panel.type">
+            {{panel.type | titlecase}}
+          </div>
+        </div>
+      </div>
+
+      <div class="panel-summary">
+        <div class="price-section">
+          <div class="price">
+            <span class="currency">$</span>
+            <span class="amount">{{panel.price | number:'1.0-0'}}</span>
+          </div>
+          <div class="price-per-watt">
+            ${{getPricePerWatt() | number:'1.2-2'}}/W
+          </div>
+        </div>
+
+        <div class="key-specs">
+          <div class="spec-card">
+            <mat-icon>electrical_services</mat-icon>
+            <div class="spec-info">
+              <span class="spec-value">{{panel.power}} W</span>
+              <span class="spec-label">Potencia</span>
+            </div>
+          </div>
+          
+          <div class="spec-card">
+            <mat-icon>trending_up</mat-icon>
+            <div class="spec-info">
+              <span class="spec-value">{{panel.efficiency}}%</span>
+              <span class="spec-label">Eficiencia</span>
+            </div>
+          </div>
+          
+          <div class="spec-card">
+            <mat-icon>verified</mat-icon>
+            <div class="spec-info">
+              <span class="spec-value">{{panel.warranty}} años</span>
+              <span class="spec-label">Garantía</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="action-buttons">
+          <button mat-raised-button color="primary" (click)="selectPanel()" class="select-button">
+            <mat-icon>add_shopping_cart</mat-icon>
+            Seleccionar Este Panel
+          </button>
+          <button mat-stroked-button color="accent" class="quote-button">
+            <mat-icon>calculate</mat-icon>
+            Solicitar Cotización
+          </button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Pestañas con información detallada -->
+    <mat-tab-group class="detail-tabs">
+      <!-- Especificaciones Técnicas -->
+      <mat-tab label="Especificaciones Técnicas">
+        <div class="tab-content">
+          <div class="specs-grid">
+            <div class="spec-group">
+              <h3>Características Eléctricas</h3>
+              <div class="spec-table">
+                <div class="spec-row">
+                  <span class="spec-name">Potencia Nominal</span>
+                  <span class="spec-value">{{panel.power}} W</span>
+                </div>
+                <div class="spec-row">
+                  <span class="spec-name">Eficiencia</span>
+                  <span class="spec-value">{{panel.efficiency}}%</span>
+                </div>
+                <div class="spec-row" *ngIf="panel.technicalSpecs">
+                  <span class="spec-name">Voltaje</span>
+                  <span class="spec-value">{{panel.technicalSpecs.voltage}} V</span>
+                </div>
+                <div class="spec-row" *ngIf="panel.technicalSpecs">
+                  <span class="spec-name">Corriente</span>
+                  <span class="spec-value">{{panel.technicalSpecs.current}} A</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="spec-group">
+              <h3>Características Físicas</h3>
+              <div class="spec-table">
+                <div class="spec-row">
+                  <span class="spec-name">Dimensiones</span>
+                  <span class="spec-value">{{panel.dimensions}}</span>
+                </div>
+                <div class="spec-row" *ngIf="panel.technicalSpecs">
+                  <span class="spec-name">Peso</span>
+                  <span class="spec-value">{{panel.technicalSpecs.weight}} kg</span>
+                </div>
+                <div class="spec-row" *ngIf="panel.technicalSpecs">
+                  <span class="spec-name">Rango Temperatura</span>
+                  <span class="spec-value">{{panel.technicalSpecs.temperature}}</span>
+                </div>
+                <div class="spec-row" *ngIf="panel.technicalSpecs">
+                  <span class="spec-name">Material</span>
+                  <span class="spec-value">{{panel.technicalSpecs.material}}</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-tab>
+
+      <!-- Características -->
+      <mat-tab label="Características">
+        <div class="tab-content">
+          <div class="features-section">
+            <h3>Características Destacadas</h3>
+            <mat-chip-set class="features-chips">
+              <mat-chip *ngFor="let feature of panel.features">
+                <mat-icon>check_circle</mat-icon>
+                {{feature}}
+              </mat-chip>
+            </mat-chip-set>
+          </div>
+
+          <div class="certifications-section" *ngIf="panel.certifications">
+            <h3>Certificaciones</h3>
+            <div class="certifications-grid">
+              <div class="certification-item" *ngFor="let cert of panel.certifications">
+                <mat-icon>verified</mat-icon>
+                <span>{{cert}}</span>
+              </div>
+            </div>
+          </div>
+        </div>
+      </mat-tab>
+
+      <!-- Garantía y Soporte -->
+      <mat-tab label="Garantía">
+        <div class="tab-content">
+          <div class="warranty-section">
+            <div class="warranty-card">
+              <mat-icon class="warranty-icon">shield</mat-icon>
+              <div class="warranty-info">
+                <h3>{{panel.warranty}} Años de Garantía</h3>
+                <p>Garantía del producto contra defectos de fabricación y materiales.</p>
+              </div>
+            </div>
+
+            <div class="warranty-details">
+              <h4>Cobertura de la Garantía:</h4>
+              <ul>
+                <li>Garantía de producto: {{panel.warranty}} años</li>
+                <li>Garantía de rendimiento: 25 años (80% de potencia)</li>
+                <li>Cobertura contra defectos de fabricación</li>
+                <li>Soporte técnico especializado</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </mat-tab>
+    </mat-tab-group>
+
+    <!-- Paneles relacionados -->
+    <div class="related-panels" *ngIf="relatedPanels.length > 0">
+      <h3>Otros paneles de {{panel.brand}}</h3>
+      <div class="related-grid">
+        <mat-card *ngFor="let relatedPanel of relatedPanels" class="related-card" (click)="viewRelatedPanel(relatedPanel)">
+          <img [src]="relatedPanel.image" [alt]="relatedPanel.model">
+          <mat-card-header>
+            <mat-card-title>{{relatedPanel.model}}</mat-card-title>
+            <mat-card-subtitle>{{relatedPanel.power}}W - {{relatedPanel.efficiency}}%</mat-card-subtitle>
+          </mat-card-header>
+          <mat-card-content>
+            <div class="related-price">
+              ${{relatedPanel.price | number:'1.0-0'}}
+            </div>
+          </mat-card-content>
+        </mat-card>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Mensaje si no se encuentra el panel -->
+<div class="panel-not-found" *ngIf="!panel">
+  <mat-card>
+    <mat-card-content>
+      <div class="not-found-content">
+        <mat-icon>error_outline</mat-icon>
+        <h3>Panel no encontrado</h3>
+        <p>Lo sentimos, el panel solar que buscas no está disponible.</p>
+        <button mat-raised-button color="primary" (click)="goBack()">
+          Volver al Catálogo
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+</div>

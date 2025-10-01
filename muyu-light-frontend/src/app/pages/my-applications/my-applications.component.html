@@ -1,0 +1,184 @@
+<div class="applications-container">
+  <!-- Header -->
+  <div class="applications-header">
+    <h1>
+      <mat-icon>assignment</mat-icon>
+      Mis Solicitudes de Financiamiento
+    </h1>
+    <p>Monitorea el estado de tus solicitudes de crédito para proyectos solares</p>
+  </div>
+
+  <!-- Resumen de aplicaciones -->
+  <div class="applications-summary">
+    <div class="summary-card approved">
+      <mat-icon>check_circle</mat-icon>
+      <div class="summary-info">
+        <span class="count">{{approvedCount}}</span>
+        <span class="label">Aprobadas</span>
+      </div>
+    </div>
+    
+    <div class="summary-card pending">
+      <mat-icon>schedule</mat-icon>
+      <div class="summary-info">
+        <span class="count">{{pendingCount}}</span>
+        <span class="label">En Proceso</span>
+      </div>
+    </div>
+    
+    <div class="summary-card documentation">
+      <mat-icon>description</mat-icon>
+      <div class="summary-info">
+        <span class="count">{{documentationCount}}</span>
+        <span class="label">Requieren Documentos</span>
+      </div>
+    </div>
+    
+    <div class="summary-card total">
+      <mat-icon>assignment</mat-icon>
+      <div class="summary-info">
+        <span class="count">{{totalCount}}</span>
+        <span class="label">Total Solicitudes</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Lista de aplicaciones -->
+  <mat-card class="applications-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>list</mat-icon>
+        Historial de Solicitudes
+      </mat-card-title>
+      <mat-card-subtitle>
+        Revisa el estado y progreso de todas tus solicitudes
+      </mat-card-subtitle>
+    </mat-card-header>
+
+    <mat-card-content>
+      <div class="applications-list">
+        <div *ngFor="let application of applications" class="application-item">
+          <mat-card class="application-card">
+            <!-- Header de la aplicación -->
+            <div class="application-header">
+              <div class="application-basic-info">
+                <h3>{{application.id}}</h3>
+                <div class="application-meta">
+                  <span class="date">
+                    <mat-icon>calendar_today</mat-icon>
+                    {{application.date | date:'dd/MM/yyyy'}}
+                  </span>
+                  <span class="bank">
+                    <mat-icon>account_balance</mat-icon>
+                    {{application.bankName}}
+                  </span>
+                  <span class="project-type">
+                    <mat-icon>home</mat-icon>
+                    {{application.projectType}}
+                  </span>
+                </div>
+              </div>
+
+              <div class="application-status">
+                <mat-chip [color]="getStatusColor(application.status)">
+                  <mat-icon>{{getStatusIcon(application.status)}}</mat-icon>
+                  {{getStatusLabel(application.status)}}
+                </mat-chip>
+              </div>
+            </div>
+
+            <!-- Detalles de la aplicación -->
+            <div class="application-details">
+              <div class="amount-section">
+                <div class="amount">
+                  <span class="currency">$</span>
+                  <span class="value">{{application.requestedAmount | number:'1.0-0'}}</span>
+                </div>
+                <span class="amount-label">Monto Solicitado</span>
+              </div>
+
+              <div class="loan-details" *ngIf="application.interestRate && application.term">
+                <div class="detail-item">
+                  <span class="label">Tasa de Interés:</span>
+                  <span class="value">{{application.interestRate}}% anual</span>
+                </div>
+                <div class="detail-item">
+                  <span class="label">Plazo:</span>
+                  <span class="value">{{application.term}} meses</span>
+                </div>
+              </div>
+            </div>
+
+            <!-- Progreso -->
+            <div class="application-progress">
+              <div class="progress-header">
+                <span>Progreso de la Solicitud</span>
+                <span>{{getProgressValue(application.status)}}%</span>
+              </div>
+              <mat-progress-bar 
+                mode="determinate" 
+                [value]="getProgressValue(application.status)"
+                [color]="getStatusColor(application.status)">
+              </mat-progress-bar>
+            </div>
+
+            <!-- Próximos pasos -->
+            <div class="next-steps" *ngIf="application.nextSteps && application.nextSteps.length > 0">
+              <h4>Próximos Pasos:</h4>
+              <ul>
+                <li *ngFor="let step of application.nextSteps">
+                  <mat-icon>arrow_right</mat-icon>
+                  {{step}}
+                </li>
+              </ul>
+            </div>
+
+            <!-- Acciones -->
+            <mat-card-actions class="application-actions">
+              <button mat-button (click)="viewApplicationDetails(application)">
+                <mat-icon>visibility</mat-icon>
+                Ver Detalles
+              </button>
+
+              <button 
+                mat-button 
+                *ngIf="application.status === 'documentation'"
+                (click)="uploadDocuments(application)"
+                color="primary">
+                <mat-icon>upload_file</mat-icon>
+                Subir Documentos
+              </button>
+
+              <button 
+                mat-raised-button 
+                *ngIf="application.status === 'approved'"
+                (click)="downloadContract(application)"
+                color="primary">
+                <mat-icon>download</mat-icon>
+                Descargar Contrato
+              </button>
+            </mat-card-actions>
+          </mat-card>
+        </div>
+      </div>
+
+      <!-- Mensaje si no hay aplicaciones -->
+      <div class="no-applications" *ngIf="applications.length === 0">
+        <mat-icon>assignment_late</mat-icon>
+        <h3>No tienes solicitudes</h3>
+        <p>Aún no has realizado ninguna solicitud de financiamiento</p>
+        <button mat-raised-button color="primary" routerLink="/solicitud-credito">
+          <mat-icon>add</mat-icon>
+          Solicitar Financiamiento
+        </button>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Botón para nueva solicitud -->
+  <div class="new-application-section">
+    <button mat-fab color="primary" routerLink="/solicitud-credito" class="new-application-fab">
+      <mat-icon>add</mat-icon>
+    </button>
+  </div>
+</div>

@@ -1,0 +1,49 @@
+<mat-toolbar color="primary" class="navbar">
+  <div class="navbar-brand">
+    <mat-icon>wb_sunny</mat-icon>
+    <span class="brand-text">Muyu-Light</span>
+  </div>
+  
+  <div class="navbar-menu">
+    <button mat-button routerLink="/">Inicio</button>
+    <button mat-button routerLink="/diagnostico-solar">Diagnóstico Solar</button>
+    <button mat-button routerLink="/simulador">Simulador</button>
+    <button mat-button routerLink="/catalogo">Catálogo</button>
+    <button mat-button routerLink="/solicitud-credito">Solicitar Crédito</button>
+    <button mat-button routerLink="/mis-solicitudes">Mis Solicitudes</button>
+    
+    <button mat-button [matMenuTriggerFor]="dashboardMenu">
+      Dashboards
+      <mat-icon>expand_more</mat-icon>
+    </button>
+    
+    <mat-menu #dashboardMenu="matMenu">
+      <button mat-menu-item routerLink="/dashboard-cliente">
+        <mat-icon>person</mat-icon>
+        <span>Cliente</span>
+      </button>
+      <button mat-menu-item routerLink="/dashboard-instalador">
+        <mat-icon>build</mat-icon>
+        <span>Instalador</span>
+      </button>
+      <button mat-menu-item routerLink="/dashboard-banco">
+        <mat-icon>account_balance</mat-icon>
+        <span>Banco</span>
+      </button>
+      <button mat-menu-item routerLink="/dashboard-admin">
+        <mat-icon>admin_panel_settings</mat-icon>
+        <span>Administrador</span>
+      </button>
+    </mat-menu>
+  </div>
+  
+  <div class="navbar-actions">
+    <button mat-icon-button>
+      <mat-icon>notifications</mat-icon>
+    </button>
+    <button mat-button>
+      <mat-icon>person</mat-icon>
+      <span>Iniciar Sesión</span>
+    </button>
+  </div>
+</mat-toolbar>

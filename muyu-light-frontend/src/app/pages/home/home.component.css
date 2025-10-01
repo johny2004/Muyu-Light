@@ -1,0 +1,231 @@
+.home-container {
+  min-height: 100vh;
+}
+
+.hero-section {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 80px 40px;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+  color: white;
+  min-height: 70vh;
+}
+
+.hero-section .hero-content {
+  flex: 1;
+  max-width: 600px;
+}
+
+.hero-section .hero-content .hero-title {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  font-size: 3rem;
+  font-weight: 700;
+  margin-bottom: 16px;
+}
+
+.hero-section .hero-content .hero-title .hero-icon {
+  font-size: 3rem;
+  width: 3rem;
+  height: 3rem;
+}
+
+.hero-section .hero-content .hero-subtitle {
+  font-size: 1.5rem;
+  margin-bottom: 24px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.hero-section .hero-content .hero-description {
+  font-size: 1.1rem;
+  line-height: 1.6;
+  margin-bottom: 32px;
+  color: rgba(255, 255, 255, 0.8);
+}
+
+.hero-section .hero-content .hero-actions {
+  display: flex;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.hero-section .hero-content .hero-actions button {
+  min-width: 180px;
+  height: 48px;
+}
+
+.hero-section .hero-image {
+  flex: 1;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.hero-section .hero-image .large-icon {
+  font-size: 20rem;
+  width: 20rem;
+  height: 20rem;
+  color: rgba(255, 255, 255, 0.2);
+}
+
+.container {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding: 0 20px;
+}
+
+.problem-section,
+.solution-section {
+  padding: 80px 0;
+}
+
+.problem-section h3,
+.solution-section h3 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 48px;
+  color: var(--text-primary);
+}
+
+.problem-section {
+  background-color: var(--accent-color);
+}
+
+.problem-grid,
+.solution-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+  gap: 24px;
+}
+
+.problem-card,
+.solution-card {
+  transition: transform 0.3s ease;
+}
+
+.problem-card:hover,
+.solution-card:hover {
+  transform: translateY(-4px);
+}
+
+.problem-card mat-card-header,
+.solution-card mat-card-header {
+  margin-bottom: 16px;
+}
+
+.problem-card mat-icon[mat-card-avatar],
+.solution-card mat-icon[mat-card-avatar] {
+  font-size: 40px;
+  width: 40px;
+  height: 40px;
+}
+
+.benefits-section {
+  padding: 80px 0;
+  background: linear-gradient(135deg, var(--accent-color) 0%, var(--background-color) 100%);
+}
+
+.benefits-section h3 {
+  text-align: center;
+  font-size: 2.5rem;
+  margin-bottom: 48px;
+  color: var(--text-primary);
+}
+
+.benefits-section .benefits-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+  gap: 32px;
+}
+
+.benefits-section .benefit-item {
+  text-align: center;
+  padding: 32px;
+  background: white;
+  border-radius: 12px;
+  box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+  transition: transform 0.3s ease;
+}
+
+.benefits-section .benefit-item:hover {
+  transform: translateY(-4px);
+}
+
+.benefits-section .benefit-item mat-icon {
+  font-size: 3rem;
+  width: 3rem;
+  height: 3rem;
+  color: var(--primary-color);
+  margin-bottom: 16px;
+}
+
+.benefits-section .benefit-item h4 {
+  margin-bottom: 12px;
+  color: var(--text-primary);
+  font-size: 1.2rem;
+}
+
+.benefits-section .benefit-item p {
+  color: var(--text-muted);
+  line-height: 1.5;
+}
+
+.cta-section {
+  padding: 80px 0;
+  background: linear-gradient(135deg, var(--primary-color) 0%, var(--primary-light) 100%);
+  color: white;
+  text-align: center;
+}
+
+.cta-section h3 {
+  font-size: 2.5rem;
+  margin-bottom: 16px;
+}
+
+.cta-section p {
+  font-size: 1.2rem;
+  margin-bottom: 32px;
+  color: rgba(255, 255, 255, 0.9);
+}
+
+.cta-section .cta-actions {
+  display: flex;
+  justify-content: center;
+  gap: 16px;
+  flex-wrap: wrap;
+}
+
+.cta-section .cta-actions button {
+  min-width: 180px;
+  height: 48px;
+}
+
+@media (max-width: 768px) {
+  .hero-section {
+    flex-direction: column;
+    text-align: center;
+    padding: 40px 20px;
+  }
+
+  .hero-section .hero-content .hero-title {
+    font-size: 2rem;
+    justify-content: center;
+  }
+
+  .hero-section .hero-image .large-icon {
+    font-size: 10rem;
+    width: 10rem;
+    height: 10rem;
+  }
+
+  .problem-grid,
+  .solution-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .benefits-grid {
+    grid-template-columns: 1fr;
+  }
+}

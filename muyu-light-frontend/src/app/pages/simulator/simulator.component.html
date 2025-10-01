@@ -1,0 +1,229 @@
+<div class="simulator-container">
+  <div class="simulator-header">
+    <h1>
+      <mat-icon>calculate</mat-icon>
+      Simulador Financiero Solar
+    </h1>
+    <p>Calcula tu retorno de inversión y opciones de financiamiento</p>
+  </div>
+
+  <div class="simulator-content">
+    <div class="simulator-grid">
+      <!-- Panel de Configuración -->
+      <mat-card class="config-panel">
+        <mat-card-header>
+          <mat-icon mat-card-avatar>settings</mat-icon>
+          <mat-card-title>Configuración del Sistema</mat-card-title>
+          <mat-card-subtitle>Ajusta los parámetros de tu instalación solar</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+          <form class="config-form">
+            <h4>Sistema Solar</h4>
+            <mat-form-field appearance="outline">
+              <mat-label>Potencia del Sistema (kW)</mat-label>
+              <input matInput type="number" [(ngModel)]="systemPower" name="systemPower" 
+                     (input)="calculateResults()" min="1" max="50" step="0.5">
+              <span matSuffix>kW</span>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Costo por kW Instalado</mat-label>
+              <input matInput type="number" [(ngModel)]="costPerKw" name="costPerKw" 
+                     (input)="calculateResults()">
+              <span matPrefix>$</span>
+              <span matSuffix>/kW</span>
+            </mat-form-field>
+
+            <h4>Consumo Eléctrico</h4>
+            <mat-form-field appearance="outline">
+              <mat-label>Consumo Mensual (kWh)</mat-label>
+              <input matInput type="number" [(ngModel)]="monthlyConsumption" name="monthlyConsumption" 
+                     (input)="calculateResults()">
+              <span matSuffix>kWh</span>
+            </mat-form-field>
+
+            <mat-form-field appearance="outline">
+              <mat-label>Tarifa Eléctrica</mat-label>
+              <input matInput type="number" [(ngModel)]="electricRate" name="electricRate" 
+                     (input)="calculateResults()" step="0.01">
+              <span matPrefix>$</span>
+              <span matSuffix>/kWh</span>
+            </mat-form-field>
+
+            <h4>Opciones de Financiamiento</h4>
+            <mat-form-field appearance="outline">
+              <mat-label>Tipo de Pago</mat-label>
+              <mat-select [(ngModel)]="paymentType" name="paymentType" (selectionChange)="calculateResults()">
+                <mat-option value="cash">Pago Contado</mat-option>
+                <mat-option value="credit">Crédito</mat-option>
+                <mat-option value="leasing">Leasing</mat-option>
+              </mat-select>
+            </mat-form-field>
+
+            <div *ngIf="paymentType !== 'cash'">
+              <mat-form-field appearance="outline">
+                <mat-label>Cuota Inicial (%)</mat-label>
+                <input matInput type="number" [(ngModel)]="downPayment" name="downPayment" 
+                       (input)="calculateResults()" min="0" max="100">
+                <span matSuffix>%</span>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Plazo (años)</mat-label>
+                <mat-select [(ngModel)]="loanTerm" name="loanTerm" (selectionChange)="calculateResults()">
+                  <mat-option value="5">5 años</mat-option>
+                  <mat-option value="10">10 años</mat-option>
+                  <mat-option value="15">15 años</mat-option>
+                  <mat-option value="20">20 años</mat-option>
+                </mat-select>
+              </mat-form-field>
+
+              <mat-form-field appearance="outline">
+                <mat-label>Tasa de Interés (%)</mat-label>
+                <input matInput type="number" [(ngModel)]="interestRate" name="interestRate" 
+                       (input)="calculateResults()" step="0.1">
+                <span matSuffix>% anual</span>
+              </mat-form-field>
+            </div>
+          </form>
+        </mat-card-content>
+      </mat-card>
+
+      <!-- Panel de Resultados -->
+      <mat-card class="results-panel">
+        <mat-card-header>
+          <mat-icon mat-card-avatar color="primary">assessment</mat-icon>
+          <mat-card-title>Análisis Financiero</mat-card-title>
+          <mat-card-subtitle>Proyección de ahorro y retorno de inversión</mat-card-subtitle>
+        </mat-card-header>
+
+        <mat-card-content>
+          <div class="results-summary">
+            <div class="summary-card investment">
+              <h4>Inversión Total</h4>
+              <div class="value">${{ formatNumber(totalInvestment) }}</div>
+              <div class="breakdown">
+                <small>Sistema: ${{ formatNumber(systemCost) }}</small>
+                <small *ngIf="paymentType !== 'cash'">Cuota inicial: ${{ formatNumber(downPaymentAmount) }}</small>
+              </div>
+            </div>
+
+            <div class="summary-card savings">
+              <h4>Ahorro Mensual</h4>
+              <div class="value">${{ formatNumber(monthlySavings) }}</div>
+              <small>Reducción en factura eléctrica</small>
+            </div>
+
+            <div class="summary-card payback">
+              <h4>Tiempo de Retorno</h4>
+              <div class="value">{{ paybackPeriod }} años</div>
+              <small>Recuperación de inversión</small>
+            </div>
+
+            <div class="summary-card roi">
+              <h4>ROI a 20 años</h4>
+              <div class="value">{{ roi }}%</div>
+              <small>Retorno sobre inversión</small>
+            </div>
+          </div>
+
+          <div class="financial-details" *ngIf="paymentType !== 'cash'">
+            <h4>Detalles del Financiamiento</h4>
+            <div class="detail-grid">
+              <div class="detail-item">
+                <span class="label">Cuota Mensual:</span>
+                <span class="value">${{ formatNumber(monthlyPayment) }}</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">Total a Pagar:</span>
+                <span class="value">${{ formatNumber(totalPayments) }}</span>
+              </div>
+              <div class="detail-item">
+                <span class="label">Intereses Totales:</span>
+                <span class="value">${{ formatNumber(totalInterest) }}</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="chart-section">
+            <h4>Proyección de Flujo de Caja</h4>
+            <div class="chart-placeholder">
+              <mat-icon>trending_up</mat-icon>
+              <p>Gráfico de ahorro acumulado vs inversión</p>
+              <small>Disponible próximamente</small>
+            </div>
+          </div>
+
+          <div class="environmental-impact">
+            <h4>Impacto Ambiental</h4>
+            <div class="impact-grid">
+              <div class="impact-item">
+                <mat-icon>eco</mat-icon>
+                <div>
+                  <strong>{{ co2Avoided }} ton</strong>
+                  <small>CO₂ evitado en 20 años</small>
+                </div>
+              </div>
+              <div class="impact-item">
+                <mat-icon>forest</mat-icon>
+                <div>
+                  <strong>{{ treesEquivalent }}</strong>
+                  <small>Equivalente en árboles plantados</small>
+                </div>
+              </div>
+            </div>
+          </div>
+        </mat-card-content>
+
+        <mat-card-actions>
+          <button mat-raised-button color="primary" routerLink="/solicitud-credito">
+            <mat-icon>request_quote</mat-icon>
+            Solicitar Financiación
+          </button>
+          <button mat-stroked-button (click)="downloadReport()">
+            <mat-icon>download</mat-icon>
+            Descargar Reporte
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+
+    <!-- Comparación de Opciones -->
+    <mat-card class="comparison-card">
+      <mat-card-header>
+        <mat-icon mat-card-avatar color="accent">compare</mat-icon>
+        <mat-card-title>Comparación de Opciones de Pago</mat-card-title>
+      </mat-card-header>
+
+      <mat-card-content>
+        <div class="comparison-table">
+          <div class="comparison-header">
+            <div>Concepto</div>
+            <div>Contado</div>
+            <div>Crédito 10 años</div>
+            <div>Crédito 15 años</div>
+          </div>
+          <div class="comparison-row">
+            <div>Inversión Inicial</div>
+            <div>${{ formatNumber(systemCost) }}</div>
+            <div>${{ formatNumber(systemCost * 0.2) }}</div>
+            <div>${{ formatNumber(systemCost * 0.15) }}</div>
+          </div>
+          <div class="comparison-row">
+            <div>Cuota Mensual</div>
+            <div>$0</div>
+            <div>${{ formatNumber(calculateMonthlyPayment(10)) }}</div>
+            <div>${{ formatNumber(calculateMonthlyPayment(15)) }}</div>
+          </div>
+          <div class="comparison-row">
+            <div>Tiempo Retorno</div>
+            <div>{{ calculatePayback('cash') }} años</div>
+            <div>{{ calculatePayback('credit-10') }} años</div>
+            <div>{{ calculatePayback('credit-15') }} años</div>
+          </div>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

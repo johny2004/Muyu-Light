@@ -1,0 +1,170 @@
+<div class="catalog-container">
+  <!-- Header -->
+  <div class="catalog-header">
+    <h1>
+      <mat-icon>solar_power</mat-icon>
+      Catálogo de Paneles Solares
+    </h1>
+    <p>Encuentra el panel solar perfecto para tu proyecto</p>
+  </div>
+
+  <!-- Filtros -->
+  <mat-card class="filters-card">
+    <mat-card-header>
+      <mat-card-title>
+        <mat-icon>filter_list</mat-icon>
+        Filtros
+      </mat-card-title>
+    </mat-card-header>
+    
+    <mat-card-content>
+      <div class="filters-grid">
+        <!-- Marca -->
+        <mat-form-field appearance="outline">
+          <mat-label>Marca</mat-label>
+          <mat-select [(value)]="selectedBrand" (selectionChange)="applyFilters()">
+            <mat-option value="">Todas las marcas</mat-option>
+            <mat-option *ngFor="let brand of brands" [value]="brand">
+              {{brand}}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <!-- Tipo -->
+        <mat-form-field appearance="outline">
+          <mat-label>Tipo de Panel</mat-label>
+          <mat-select [(value)]="selectedType" (selectionChange)="applyFilters()">
+            <mat-option value="">Todos los tipos</mat-option>
+            <mat-option *ngFor="let type of types" [value]="type">
+              {{type | titlecase}}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <!-- Potencia mínima -->
+        <mat-form-field appearance="outline">
+          <mat-label>Potencia Mínima (W)</mat-label>
+          <input matInput type="number" [(ngModel)]="minPower" (ngModelChange)="applyFilters()" min="0">
+        </mat-form-field>
+
+        <!-- Potencia máxima -->
+        <mat-form-field appearance="outline">
+          <mat-label>Potencia Máxima (W)</mat-label>
+          <input matInput type="number" [(ngModel)]="maxPower" (ngModelChange)="applyFilters()" min="0">
+        </mat-form-field>
+
+        <!-- Ordenar por -->
+        <mat-form-field appearance="outline">
+          <mat-label>Ordenar por</mat-label>
+          <mat-select [(value)]="sortBy" (selectionChange)="applyFilters()">
+            <mat-option *ngFor="let option of sortOptions" [value]="option.value">
+              {{option.label}}
+            </mat-option>
+          </mat-select>
+        </mat-form-field>
+
+        <!-- Limpiar filtros -->
+        <div class="filter-actions">
+          <button mat-stroked-button (click)="clearFilters()" color="primary">
+            <mat-icon>clear</mat-icon>
+            Limpiar Filtros
+          </button>
+        </div>
+      </div>
+    </mat-card-content>
+  </mat-card>
+
+  <!-- Resultados -->
+  <div class="results-info">
+    <h3>{{filteredPanels.length}} paneles encontrados</h3>
+  </div>
+
+  <!-- Grid de paneles -->
+  <div class="panels-grid">
+    <mat-card *ngFor="let panel of filteredPanels" class="panel-card">
+      <!-- Imagen del panel -->
+      <div class="panel-image">
+        <img [src]="'/assets/panels/default-panel.svg'" [alt]="panel.model">
+        <div class="panel-type-badge" [ngClass]="panel.type">
+          {{panel.type | titlecase}}
+        </div>
+      </div>
+
+      <mat-card-header>
+        <mat-card-title>{{panel.brand}} {{panel.model}}</mat-card-title>
+        <mat-card-subtitle>{{panel.power}}W - {{panel.efficiency}}% Eficiencia</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <!-- Especificaciones principales -->
+        <div class="panel-specs">
+          <div class="spec-item">
+            <mat-icon>electrical_services</mat-icon>
+            <span>{{panel.power}} W</span>
+          </div>
+          <div class="spec-item">
+            <mat-icon>trending_up</mat-icon>
+            <span>{{panel.efficiency}}%</span>
+          </div>
+          <div class="spec-item">
+            <mat-icon>verified</mat-icon>
+            <span>{{panel.warranty}} años</span>
+          </div>
+        </div>
+
+        <!-- Precio -->
+        <div class="price-section">
+          <div class="price">
+            <span class="currency">$</span>
+            <span class="amount">{{panel.price | number:'1.0-0'}}</span>
+          </div>
+          <div class="price-per-watt">
+            ${{getPricePerWatt(panel) | number:'1.2-2'}}/W
+          </div>
+        </div>
+
+        <!-- Características -->
+        <div class="features">
+          <mat-chip-set>
+            <mat-chip *ngFor="let feature of panel.features">
+              {{feature}}
+            </mat-chip>
+          </mat-chip-set>
+        </div>
+
+        <!-- Dimensiones -->
+        <div class="dimensions">
+          <mat-icon>straighten</mat-icon>
+          <span>{{panel.dimensions}}</span>
+        </div>
+      </mat-card-content>
+
+      <mat-card-actions>
+        <button mat-raised-button color="primary" (click)="selectPanel(panel)">
+          <mat-icon>add_shopping_cart</mat-icon>
+          Seleccionar Panel
+        </button>
+        <button mat-button color="accent" (click)="viewPanelDetails(panel)">
+          <mat-icon>info</mat-icon>
+          Más Detalles
+        </button>
+      </mat-card-actions>
+    </mat-card>
+  </div>
+
+  <!-- Mensaje si no hay resultados -->
+  <div *ngIf="filteredPanels.length === 0" class="no-results">
+    <mat-card>
+      <mat-card-content>
+        <div class="no-results-content">
+          <mat-icon>search_off</mat-icon>
+          <h3>No se encontraron paneles</h3>
+          <p>Prueba ajustando los filtros de búsqueda</p>
+          <button mat-raised-button color="primary" (click)="clearFilters()">
+            Limpiar Filtros
+          </button>
+        </div>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>

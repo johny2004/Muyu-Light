@@ -1,0 +1,370 @@
+<div class="credit-application-container">
+  <!-- Header -->
+  <div class="application-header">
+    <h1>
+      <mat-icon>credit_card</mat-icon>
+      Solicitar Financiamiento Solar
+    </h1>
+    <p>Obtén el financiamiento que necesitas para tu proyecto de energía solar</p>
+  </div>
+
+  <!-- Opciones de Financiamiento -->
+  <div class="financing-options-section">
+    <h2>Elige tu Opción de Financiamiento</h2>
+    <div class="financing-options">
+      <mat-card 
+        *ngFor="let option of financingOptions" 
+        class="financing-card"
+        [class.selected]="selectedFinancing === option.id"
+        (click)="selectFinancing(option.id)">
+        
+        <mat-card-header>
+          <mat-icon mat-card-avatar [style.color]="option.color">account_balance</mat-icon>
+          <mat-card-title>{{option.bankName}}</mat-card-title>
+        </mat-card-header>
+
+        <mat-card-content>
+          <div class="financing-details">
+            <div class="detail-row">
+              <span class="label">Tasa de Interés:</span>
+              <span class="value highlight">{{option.interestRate}}% anual</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Monto:</span>
+              <span class="value">${{option.minAmount | number}} - ${{option.maxAmount | number}}</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Plazo:</span>
+              <span class="value">{{option.minTerm}} - {{option.maxTerm}} meses</span>
+            </div>
+            <div class="detail-row">
+              <span class="label">Comisión:</span>
+              <span class="value">${{option.commission}}</span>
+            </div>
+          </div>
+
+          <mat-divider></mat-divider>
+
+          <div class="requirements">
+            <h4>Requisitos:</h4>
+            <ul>
+              <li *ngFor="let requirement of option.requirements">
+                <mat-icon>check</mat-icon>
+                {{requirement}}
+              </li>
+            </ul>
+          </div>
+        </mat-card-content>
+
+        <mat-card-actions>
+          <button 
+            mat-raised-button 
+            [color]="selectedFinancing === option.id ? 'primary' : ''"
+            class="select-financing-btn">
+            <mat-icon>{{selectedFinancing === option.id ? 'check_circle' : 'radio_button_unchecked'}}</mat-icon>
+            {{selectedFinancing === option.id ? 'Seleccionado' : 'Seleccionar Este Financiamiento'}}
+          </button>
+        </mat-card-actions>
+      </mat-card>
+    </div>
+  </div>
+
+  <!-- Formulario de Solicitud -->
+  <div class="application-form" *ngIf="selectedFinancing">
+    <mat-card class="form-card">
+      <mat-card-header>
+        <mat-card-title>Formulario de Solicitud</mat-card-title>
+        <mat-card-subtitle>Completa todos los campos para procesar tu solicitud</mat-card-subtitle>
+      </mat-card-header>
+
+      <mat-card-content>
+        <mat-stepper [linear]="true" #stepper>
+          <!-- Información Personal -->
+          <mat-step [stepControl]="personalInfoForm" label="Información Personal">
+            <form [formGroup]="personalInfoForm" class="step-form">
+              <div class="form-grid">
+                <mat-form-field appearance="outline">
+                  <mat-label>Nombre(s)</mat-label>
+                  <input matInput formControlName="firstName" placeholder="Tu nombre">
+                  <mat-error *ngIf="personalInfoForm.get('firstName')?.hasError('required')">
+                    El nombre es requerido
+                  </mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Apellido(s)</mat-label>
+                  <input matInput formControlName="lastName" placeholder="Tu apellido">
+                  <mat-error *ngIf="personalInfoForm.get('lastName')?.hasError('required')">
+                    El apellido es requerido
+                  </mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Correo Electrónico</mat-label>
+                  <input matInput type="email" formControlName="email" placeholder="tu@email.com">
+                  <mat-error *ngIf="personalInfoForm.get('email')?.hasError('email')">
+                    Ingresa un email válido
+                  </mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Teléfono</mat-label>
+                  <input matInput formControlName="phone" placeholder="1234567890">
+                  <mat-error *ngIf="personalInfoForm.get('phone')?.hasError('pattern')">
+                    Ingresa 10 dígitos sin espacios
+                  </mat-error>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Fecha de Nacimiento</mat-label>
+                  <input matInput [matDatepicker]="picker" formControlName="birthDate">
+                  <mat-datepicker-toggle matIconSuffix [for]="picker"></mat-datepicker-toggle>
+                  <mat-datepicker #picker></mat-datepicker>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Número de Identificación</mat-label>
+                  <input matInput formControlName="idNumber" placeholder="RFC o CURP">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Estado Civil</mat-label>
+                  <mat-select formControlName="maritalStatus">
+                    <mat-option value="soltero">Soltero(a)</mat-option>
+                    <mat-option value="casado">Casado(a)</mat-option>
+                    <mat-option value="divorciado">Divorciado(a)</mat-option>
+                    <mat-option value="viudo">Viudo(a)</mat-option>
+                  </mat-select>
+                </mat-form-field>
+              </div>
+
+              <div class="step-actions">
+                <button mat-raised-button color="primary" matStepperNext [disabled]="!personalInfoForm.valid">
+                  Continuar
+                  <mat-icon>arrow_forward</mat-icon>
+                </button>
+              </div>
+            </form>
+          </mat-step>
+
+          <!-- Información Financiera -->
+          <mat-step [stepControl]="financialInfoForm" label="Información Financiera">
+            <form [formGroup]="financialInfoForm" class="step-form">
+              <div class="form-grid">
+                <mat-form-field appearance="outline">
+                  <mat-label>Ingresos Mensuales</mat-label>
+                  <input matInput type="number" formControlName="monthlyIncome" placeholder="0">
+                  <span matTextPrefix>$</span>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Tipo de Empleo</mat-label>
+                  <mat-select formControlName="employmentType">
+                    <mat-option value="empleado">Empleado</mat-option>
+                    <mat-option value="independiente">Trabajador Independiente</mat-option>
+                    <mat-option value="empresario">Empresario</mat-option>
+                    <mat-option value="jubilado">Jubilado</mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Nombre de la Empresa</mat-label>
+                  <input matInput formControlName="companyName" placeholder="Empresa donde trabajas">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Puesto de Trabajo</mat-label>
+                  <input matInput formControlName="jobTitle" placeholder="Tu puesto actual">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Experiencia Laboral (años)</mat-label>
+                  <input matInput type="number" formControlName="workExperience" placeholder="0">
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Ingresos Adicionales</mat-label>
+                  <input matInput type="number" formControlName="additionalIncome" placeholder="0">
+                  <span matTextPrefix>$</span>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Gastos Mensuales</mat-label>
+                  <input matInput type="number" formControlName="monthlyExpenses" placeholder="0">
+                  <span matTextPrefix>$</span>
+                </mat-form-field>
+              </div>
+
+              <div class="step-actions">
+                <button mat-button matStepperPrevious>
+                  <mat-icon>arrow_back</mat-icon>
+                  Regresar
+                </button>
+                <button mat-raised-button color="primary" matStepperNext [disabled]="!financialInfoForm.valid">
+                  Continuar
+                  <mat-icon>arrow_forward</mat-icon>
+                </button>
+              </div>
+            </form>
+          </mat-step>
+
+          <!-- Información del Proyecto -->
+          <mat-step [stepControl]="projectInfoForm" label="Proyecto Solar">
+            <form [formGroup]="projectInfoForm" class="step-form">
+              <div class="form-grid">
+                <mat-form-field appearance="outline">
+                  <mat-label>Tipo de Proyecto</mat-label>
+                  <mat-select formControlName="projectType">
+                    <mat-option value="residencial">Residencial</mat-option>
+                    <mat-option value="comercial">Comercial</mat-option>
+                    <mat-option value="industrial">Industrial</mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Tipo de Propiedad</mat-label>
+                  <mat-select formControlName="propertyType">
+                    <mat-option value="casa">Casa</mat-option>
+                    <mat-option value="departamento">Departamento</mat-option>
+                    <mat-option value="oficina">Oficina</mat-option>
+                    <mat-option value="bodega">Bodega</mat-option>
+                    <mat-option value="terreno">Terreno</mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Propiedad del Inmueble</mat-label>
+                  <mat-select formControlName="propertyOwnership">
+                    <mat-option value="propio">Propio</mat-option>
+                    <mat-option value="rentado">Rentado</mat-option>
+                    <mat-option value="familiar">Familiar</mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Costo Estimado del Proyecto</mat-label>
+                  <input matInput type="number" formControlName="estimatedCost" placeholder="0">
+                  <span matTextPrefix>$</span>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Monto Solicitado</mat-label>
+                  <input matInput type="number" formControlName="requestedAmount" placeholder="0">
+                  <span matTextPrefix>$</span>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline">
+                  <mat-label>Plazo Preferido (meses)</mat-label>
+                  <mat-select formControlName="preferredTerm">
+                    <mat-option value="12">12 meses</mat-option>
+                    <mat-option value="24">24 meses</mat-option>
+                    <mat-option value="36">36 meses</mat-option>
+                    <mat-option value="48">48 meses</mat-option>
+                    <mat-option value="60">60 meses</mat-option>
+                    <mat-option value="72">72 meses</mat-option>
+                    <mat-option value="84">84 meses</mat-option>
+                    <mat-option value="96">96 meses</mat-option>
+                  </mat-select>
+                </mat-form-field>
+
+                <mat-form-field appearance="outline" class="full-width">
+                  <mat-label>Dirección de Instalación</mat-label>
+                  <textarea matInput formControlName="installationAddress" rows="3" placeholder="Dirección completa donde se instalará el sistema solar"></textarea>
+                </mat-form-field>
+              </div>
+
+              <!-- Resumen del Financiamiento -->
+              <div class="financing-summary" *ngIf="getSelectedFinancingOption()">
+                <h3>Resumen de tu Financiamiento</h3>
+                <div class="summary-grid">
+                  <div class="summary-item">
+                    <span class="label">Banco:</span>
+                    <span class="value">{{getSelectedFinancingOption()?.bankName}}</span>
+                  </div>
+                  <div class="summary-item">
+                    <span class="label">Monto Solicitado:</span>
+                    <span class="value">${{projectInfoForm.get('requestedAmount')?.value | number}}</span>
+                  </div>
+                  <div class="summary-item">
+                    <span class="label">Tasa de Interés:</span>
+                    <span class="value">{{getSelectedFinancingOption()?.interestRate}}% anual</span>
+                  </div>
+                  <div class="summary-item">
+                    <span class="label">Plazo:</span>
+                    <span class="value">{{projectInfoForm.get('preferredTerm')?.value}} meses</span>
+                  </div>
+                  <div class="summary-item highlight">
+                    <span class="label">Pago Mensual Estimado:</span>
+                    <span class="value">${{calculateEstimatedPayment() | number:'1.2-2'}}</span>
+                  </div>
+                </div>
+              </div>
+
+              <div class="step-actions">
+                <button mat-button matStepperPrevious>
+                  <mat-icon>arrow_back</mat-icon>
+                  Regresar
+                </button>
+                <button mat-raised-button color="primary" matStepperNext [disabled]="!projectInfoForm.valid">
+                  Continuar
+                  <mat-icon>arrow_forward</mat-icon>
+                </button>
+              </div>
+            </form>
+          </mat-step>
+
+          <!-- Documentos y Términos -->
+          <mat-step [stepControl]="documentForm" label="Documentos y Términos">
+            <form [formGroup]="documentForm" class="step-form">
+              <div class="documents-section">
+                <h3>Documentos Requeridos</h3>
+                <p>Los siguientes documentos serán solicitados para completar tu solicitud:</p>
+                <ul class="documents-list">
+                  <li><mat-icon>description</mat-icon> Identificación oficial vigente</li>
+                  <li><mat-icon>description</mat-icon> Comprobante de ingresos (últimos 3 meses)</li>
+                  <li><mat-icon>description</mat-icon> Comprobante de domicilio reciente</li>
+                  <li><mat-icon>description</mat-icon> Estados de cuenta bancarios (últimos 3 meses)</li>
+                  <li><mat-icon>description</mat-icon> RFC y situación fiscal</li>
+                </ul>
+              </div>
+
+              <mat-divider></mat-divider>
+
+              <div class="terms-section">
+                <h3>Términos y Condiciones</h3>
+                
+                <mat-checkbox formControlName="termsAccepted" class="checkbox-field">
+                  Acepto los <a href="#" target="_blank">términos y condiciones</a> del financiamiento
+                </mat-checkbox>
+
+                <mat-checkbox formControlName="privacyAccepted" class="checkbox-field">
+                  Acepto el <a href="#" target="_blank">aviso de privacidad</a> y el manejo de mis datos personales
+                </mat-checkbox>
+
+                <mat-checkbox formControlName="marketingAccepted" class="checkbox-field">
+                  Acepto recibir información promocional y ofertas especiales (opcional)
+                </mat-checkbox>
+              </div>
+
+              <div class="step-actions">
+                <button mat-button matStepperPrevious>
+                  <mat-icon>arrow_back</mat-icon>
+                  Regresar
+                </button>
+                <button 
+                  mat-raised-button 
+                  color="primary" 
+                  (click)="onSubmitApplication()"
+                  [disabled]="!isFormValid()"
+                  class="submit-button">
+                  <mat-icon>send</mat-icon>
+                  Enviar Solicitud
+                </button>
+              </div>
+            </form>
+          </mat-step>
+        </mat-stepper>
+      </mat-card-content>
+    </mat-card>
+  </div>
+</div>
